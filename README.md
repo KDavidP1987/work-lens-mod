@@ -1,5 +1,5 @@
-![work-lens: turn Claude Code's wall of text into a work log you can read at a glance](assets/banner-light.svg#gh-light-mode-only)
-![work-lens: turn Claude Code's wall of text into a work log you can read at a glance](assets/banner-dark.svg#gh-dark-mode-only)
+![work-lens: turn Claude Code's wall of text into a work log you can read at a glance](assets/banner-light.png#gh-light-mode-only)
+![work-lens: turn Claude Code's wall of text into a work log you can read at a glance](assets/banner-dark.png#gh-dark-mode-only)
 
 **Stop scrolling through walls of terminal output. work-lens folds every step Claude Code takes into one
 readable line, colored by what kind of work it was, and keeps the questions that need you in plain sight.**
@@ -9,7 +9,7 @@ readable line, colored by what kind of work it was, and keeps the questions that
 [![license MIT](https://img.shields.io/badge/license-MIT-2E7D6B)](LICENSE)
 [![by SkillEra](https://img.shields.io/badge/by-SkillEra-22262B)](https://skillera.io)
 
-![A Claude Code session with work-lens in the fullscreen layout: eight steps of work each folded to one line with a colored marker, a category, a plan item and a summary; the last step asks for input and stays open; filter chips sit above the prompt](assets/preview.svg)
+![A Claude Code session with work-lens in the fullscreen layout: eight steps of work each folded to one line with a colored marker, a category, a plan item and a summary; the last step asks for input and stays open; filter chips sit above the prompt](assets/preview.png)
 
 ## Why you'll want it
 
