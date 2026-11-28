@@ -1,6 +1,7 @@
 {
   "name": "work-lens-mod",
   "owner": { "name": "SkillEra IO, LLC", "url": "https://skillera.io" },
+  "metadata": { "description": "work-lens, a Claude Code mod by SkillEra: a color-coded, filterable work log of everything a session did." },
   "plugins": [
     {
       "name": "work-lens",
