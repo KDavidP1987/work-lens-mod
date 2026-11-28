@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">work-lens, a Claude Code mod by SkillEra</title>
+  <desc id="d">Three folded rows of a work log: a green planned step of code, a red fix, and an amber question waiting on you.</desc>
+  <rect width="1200" height="300" fill="#22262B"/>
+  <line x1="72" y1="0" x2="72" y2="300" stroke="#F2EFE9" stroke-opacity="0.12" stroke-width="1"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#F2EFE9">
+    <text x="96" y="118" font-size="56" font-weight="700" letter-spacing="-1.5">work<tspan font-weight="400">-lens</tspan></text>
+    <text x="96" y="160" font-size="20" fill-opacity="0.78">Turn Claude Code's wall of text into a work log you can read at a glance.</text>
+  </g>
+  <g font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="17" fill="#F2EFE9" fill-opacity="0.82" style="white-space:pre">
+    <text x="96" y="208"><tspan fill-opacity="0.5">▸</tspan> <tspan fill="#3FA58C" fill-opacity="1">●</tspan> code · D19 · Added the CSV export route and its test</text>
+    <text x="96" y="236"><tspan fill-opacity="0.5">▸</tspan> <tspan fill="#D9644E" fill-opacity="1">✚</tspan> code · Fixed the time-zone bug in the date formatter</text>
+    <text x="96" y="264"><tspan fill-opacity="0.5">▸</tspan> <tspan fill="#E8A13F" fill-opacity="1" font-weight="700">❗ input</tspan> <tspan fill="#3FA58C" fill-opacity="1">◆</tspan> evaluating · Asks whether to release now</text>
+  </g>
+  <g text-anchor="end" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#F2EFE9">
+    <text x="1104" y="72" font-size="15" fill-opacity="0.55">skillera.io</text>
+    <text x="1104" y="94" font-size="13" fill-opacity="0.45">a Claude Code mod</text>
+  </g>
+</svg>

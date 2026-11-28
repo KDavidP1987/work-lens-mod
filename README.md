@@ -1,7 +1,93 @@
-# work-lens
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="work-lens: turn Claude Code's wall of text into a work log you can read at a glance" src="assets/banner-light.svg" width="100%">
+</picture>
 
-A Claude Code mod that turns the transcript's wall of text into a work log: every step of work gets a one-line
-summary you can expand or collapse, a category, the plan item it relates to, and a marker.
+**Stop scrolling through walls of terminal output. work-lens folds every step Claude Code takes into one
+readable line, colored by what kind of work it was, and keeps the questions that need you in plain sight.**
+
+[![version 0.5.3](https://img.shields.io/badge/version-0.5.3-1F3A5F)](.claude-plugin/plugin.json)
+[![Claude Code mod](https://img.shields.io/badge/Claude%20Code-mod-2E7D6B)](#install)
+[![license MIT](https://img.shields.io/badge/license-MIT-2E7D6B)](LICENSE)
+[![by SkillEra](https://img.shields.io/badge/by-SkillEra-22262B)](https://skillera.io)
+
+<img src="assets/preview.svg" alt="A Claude Code session with work-lens in the fullscreen layout: eight steps of work each folded to one line with a colored marker, a category, a plan item and a summary; the last step asks for input and stays open; filter chips sit above the prompt" width="100%">
+
+## Why you'll want it
+
+A long Claude Code session is a few hundred screens of file reads, diffs, command output and commentary. To
+answer simple questions, such as *what did it actually do?*, *is it asking me something?* or *how much of
+that was fixing its own mistakes?*, you scroll and read it all.
+
+work-lens reads it for you. Each step of work becomes **one line**: what it did, what kind of work it was,
+which item of your plan it served, and whether it moved the build forward or repaired something. Press a line
+to see the full detail. Questions waiting on you never fold away, and pushes, deploys and failures get flagged
+even when their step is folded.
+
+## What you get
+
+| | |
+|---|---|
+| **One line per step** | A short summary of each step, with its category (code, auditing, notes…) and the plan item it relates to. Press it to expand the full text, tool calls and output. |
+| **Effort at a glance** | Markers are colored by valence: **green** moves the build forward, **gray** is upkeep, **red** is repairing an error. Filter by red to see how much of a session went to fixes. |
+| **Nothing that needs you gets buried** | A question, a plan to approve, or a final report stays open until you reply, and the line above the prompt says `❗ 1 waiting on you`. |
+| **Important work is flagged** | ⚠ a failure nothing has fixed yet · ⇪ something sent off your machine (a push, deploy, release, message) · ⚑ a step that broke one of your own standing rules · ◇ a choice you didn't ask for. |
+| **Ties work to your plan** | Reads your plan files (`PLAN.md`, `BACKLOG.md`, `TODO.md` and others) and marks each step ● planned, ◆ new, or ✚ fix. |
+| **Filters with one press** | Every chip above the prompt is a filter: *Needs you*, *Review*, *Purpose*, *Work*, or any single label. |
+| **Handles very long sessions** | Old steps fold into blocks of 100, and a rolling daily budget keeps costs predictable. |
+
+## What it costs
+
+Each step is **one small extra model request** (Haiku by default), made through your own Claude Code session
+and listed in `/cost`. A typical request of yours is about 20 steps. A rolling budget caps summaries at 1,000
+calls in any 24 hours by default, and you can lower it, switch to Sonnet, or turn automatic summaries off and
+summarize on demand. See [What it sends](#what-it-sends-and-what-it-costs) for exactly what goes into each
+request.
+
+## Install
+
+In a Claude Code session:
+
+```
+/plugin marketplace add KDavidP1987/work-lens-mod
+/plugin install work-lens@work-lens-mod
+```
+
+Or from a shell, in one line:
+
+```
+claude plugin install work-lens --marketplace KDavidP1987/work-lens-mod
+```
+
+Choose the **user** scope (the default from the shell) so every session you start loads it. Running sessions
+pick it up when restarted. Requires Claude Code 2.1.327 or later.
+
+**Update** to a newer version:
+
+```
+claude plugin marketplace update work-lens-mod
+claude plugin update work-lens@work-lens-mod
+```
+
+## Quick start
+
+1. **Turn on the fullscreen layout** (`/config` › fullscreen). That is where steps fold into one-line headers.
+   In the default layout, the terminal has already printed past rows, so work-lens logs each summary as a line
+   instead, and `/worklog` prints the filtered list.
+2. **Work as usual.** Each finished step folds into its summary line a moment after it ends.
+3. **Press a line** to open or close it. **Press a chip** above the prompt to filter; press it again to show
+   everything.
+4. **`/worklog`** opens the *Work log* pane: every step, with filter buttons (hotkeys 1-9).
+
+---
+
+## Reference
+
+### Markers and colors
+
+A **step** is one assistant text block and the tool calls that follow it, or a run of tool calls on its own.
+Every step of work gets a one-line summary you can expand or collapse, a category, the plan item it relates
+to, and a marker.
 
 | Marker | Meaning |
 | --- | --- |
@@ -9,8 +95,6 @@ summary you can expand or collapse, a category, the plan item it relates to, and
 | ○ planned (unconfirmed) | the model called it planned, but the item was not found in the plan |
 | ◆ new | work that came up along the way |
 | ✚ fix | repairs something that failed earlier in the session |
-
-A **step** is one assistant text block and the tool calls that follow it, or a run of tool calls on its own.
 
 Each marker is colored by the kind of effort the step was:
 
@@ -104,28 +188,27 @@ rows, chips and `/worklog` lines. A hidden label still filters when typed (`/wor
 "(hidden group)". Hiding is display only: what is sent to the model does not change (see `judgeRules` and
 `sendFailureText`).
 
-## Use
+### Layouts and commands
 
 - **Fullscreen layout** (`/config` › fullscreen): each finished step shows as a header line, collapsed by
   default: its text, its tool calls and their output (command output, diffs, file reads) all fold into that one
   line. Press it to expand or collapse. The step in progress stays open until its summary arrives. Work from
   before the mod started (a resumed session) folds too, as "earlier history" steps; `/worklog summarize` labels
   them if you want (each is one model call). Before the conversation compacts, the mod reads every step up to
-  that point, so the work still on screen after a compaction folds too. `/worklog` opens the *Work log* pane: filter buttons per category and
-  per marker (hotkeys 1-9) and the list of steps. A filter hides every step outside it, text and tool rows alike;
-  the line above the prompt says how many are hidden. A grouped tool row that holds calls of two steps stays
-  visible while either step is shown.
+  that point, so the work still on screen after a compaction folds too. `/worklog` opens the *Work log* pane:
+  filter buttons per category and per marker (hotkeys 1-9) and the list of steps. A filter hides every step
+  outside it, text and tool rows alike; the line above the prompt says how many are hidden. A grouped tool row
+  that holds calls of two steps stays visible while either step is shown.
 - **Default layout**: the terminal has already printed past rows, so they cannot fold. Each summary arrives as a
   log line naming the step (`work-lens step 12 "Running the lab CI…" — ● auditing · D19 · …`), and
   `/worklog [all|planned|new|fix|<category>]` prints the filtered list.
 - `/worklog needs|review|purpose|work` filters by a group. `/worklog positive|neutral|negative` filters by value (it
-  is no longer offered as a chip). `/worklog input` lists every
-  question and decision, `/worklog report` every turn's report, and `/worklog unresolved|outward|deviation|assumption`
-  the flagged steps with their reasons. In this layout a summary that asks for your input
-  is logged with `❗ input needed` in front.
+  is no longer offered as a chip). `/worklog input` lists every question and decision, `/worklog report` every
+  turn's report, and `/worklog unresolved|outward|deviation|assumption` the flagged steps with their reasons. In
+  this layout a summary that asks for your input is logged with `❗ input needed` in front.
 - `/worklog summarize` summarizes the steps that were skipped (earlier history, summaries off, queue full, call
   budget), newest first, 20 at a time, within the call budget.
-- `/worklog clear [all]` and `/worklog block <n>`: see Long sessions.
+- `/worklog clear [all]` and `/worklog block <n>`: see [Long sessions](#long-sessions).
 
 `ctrl+o` shows tool rows in full as usual; the text of a collapsed step shows when you press its header.
 
@@ -133,7 +216,9 @@ Known limitation: a header is placed on the text block that opens its step, matc
 If one reply row holds two blocks that begin identically, both show the header. Earlier history folds only
 within the newest 4,096 transcript rows (the most a mod can read by id).
 
-## Settings (`/plugin` › work-lens › configure)
+### Settings
+
+In `/plugin` › work-lens › configure:
 
 | Setting | Default | |
 | --- | --- | --- |
@@ -150,7 +235,7 @@ within the newest 4,096 transcript rows (the most a mod can read by id).
 | `judgeRules` | on | off: no rule excerpt and no latest message are sent, and ⚑/◇ are not asked |
 | `sendFailureText` | on | off: a failure is named by its call only, without its error text |
 
-## What it sends, and what it costs
+### What it sends, and what it costs
 
 Each step is one extra model request (the default `haiku`, a few hundred tokens out), made through **your
 session's own API client and provider** and listed in `/cost`. Calls run one at a time, time out after 60 s,
@@ -182,20 +267,24 @@ not a guarantee. Turn `autoSummarize` off in a session that handles material you
 
 The mod writes nothing to disk; its log lives in the session and starts over on `/clear`.
 
-## Install
-
-```
-claude plugin marketplace add KDavidP1987/work-lens-mod
-claude plugin install work-lens@work-lens-mod --scope user
-```
-
-Requires Claude Code 2.1.327 or later. Running sessions pick it up when restarted.
-
 ## Develop
 
 ```
 claude plugin validate .
 claude plugin test .
 ```
+
+## Also from SkillEra
+
+- **[session-pulse](https://github.com/KDavidP1987/session-pulse-mod)**: a time on every message, plus a row
+  showing which of your open Claude Code sessions are working, waiting for you, or stalled. Free to run: no
+  model calls.
+- **[dod](https://github.com/KDavidP1987/dod-skill)**: an Agent Skill that plans a feature as a Definition of
+  Done before your agent builds it.
+
+work-lens is built by **[SkillEra](https://skillera.io)**: practical AI for real work, and the help to use it
+well. Found a bug or have an idea? [Open an issue](https://github.com/KDavidP1987/work-lens-mod/issues).
+
+## License
 
 MIT © SkillEra IO, LLC
